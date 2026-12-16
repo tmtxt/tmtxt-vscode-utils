@@ -1,0 +1,33 @@
+{
+  "name": "tmtxt-vscode-utils",
+  "displayName": "tmtxt VS Code Utils",
+  "description": "Custom utility commands for VS Code",
+  "publisher": "tmtxt",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tmtxt/tmtxt-vscode-utils.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:tmtxtVscodeUtils.renameFile"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tmtxtVscodeUtils.renameFile",
+        "title": "Rename File"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o tmtxt-vscode-utils.vsix",
+    "install-local": "npm run package && code --install-extension tmtxt-vscode-utils.vsix --force"
+  }
+}
